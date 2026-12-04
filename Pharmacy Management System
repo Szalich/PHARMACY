@@ -1,0 +1,414 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Medicine {
+    int id;
+    string name;
+    string category;
+    int quantity;
+    float price;
+    int expiryYear;
+    int expiryMonth;
+};
+
+int main() {
+
+    Medicine medicines[100];
+
+    int count = 0;
+    int choice;
+    int id;
+    bool found;
+
+    do {
+
+        cout << "\n===== PHARMACY MANAGEMENT SYSTEM =====\n";
+        cout << "1. Add New Medicine\n";
+        cout << "2. Display All Medicines\n";
+        cout << "3. Search Medicine by ID\n";
+        cout << "4. Update Medicine Information\n";
+        cout << "5. Delete Medicine\n";
+        cout << "6. Sell Medicine\n";
+        cout << "7. Restock Medicine\n";
+        cout << "8. Show Low-Stock Medicines\n";
+        cout << "9. Calculate Total Inventory Value\n";
+        cout << "10. Show Expired Medicines\n";
+        cout << "11. Exit\n";
+
+        cout << "Enter your choice: ";
+        
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Please enter a number!\n";
+            continue;
+        }
+
+        // to add medicine
+        if (choice == 1) {
+
+            if (count == 100) {
+                cout << "Medicine storage is full!\n";
+                continue;
+            }
+
+            cout << "Enter medicine ID: ";
+            cin >> id;
+
+            found = false;
+
+            for (int i = 0; i < count; i++) {
+                if (medicines[i].id == id) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (found) {
+                cout << "Medicine ID already exists!\n";
+            }
+            else {
+
+                medicines[count].id = id;
+
+                cout << "Enter medicine name: ";
+                cin >> medicines[count].name;
+
+                cout << "Enter category: ";
+                cin >> medicines[count].category;
+
+                cout << "Enter quantity: ";
+                cin >> medicines[count].quantity;
+
+                cout << "Enter price per unit: ";
+                cin >> medicines[count].price;
+
+                cout << "Enter expiry year: ";
+                cin >> medicines[count].expiryYear;
+
+                cout << "Enter expiry month (1-12): ";
+                cin >> medicines[count].expiryMonth;
+
+                count++;
+
+                cout << "Medicine added successfully!\n";
+            }
+        }
+
+        //to display all medicine we have
+        else if (choice == 2) {
+
+            if (count == 0) {
+                cout << "No medicines available!\n";
+            }
+            else {
+
+                for (int i = 0; i < count; i++) {
+
+                    cout << "\nMedicine " << i + 1 << endl;
+                    cout << "ID: " << medicines[i].id << endl;
+                    cout << "Name: " << medicines[i].name << endl;
+                    cout << "Category: " << medicines[i].category << endl;
+                    cout << "Quantity: " << medicines[i].quantity << endl;
+                    cout << "Price: " << medicines[i].price << endl;
+
+                    cout << "Expiry Date: "
+                         << medicines[i].expiryMonth << "/"
+                         << medicines[i].expiryYear << endl;
+                }
+            }
+        }
+
+       //to search medicine from store
+        else if (choice == 3) {
+
+            cout << "Enter medicine ID to search: ";
+            cin >> id;
+
+            found = false;
+
+            for (int i = 0; i < count; i++) {
+
+                if (medicines[i].id == id) {
+
+                    cout << "\nMedicine found!\n";
+                    cout << "ID: " << medicines[i].id << endl;
+                    cout << "Name: " << medicines[i].name << endl;
+                    cout << "Category: " << medicines[i].category << endl;
+                    cout << "Quantity: " << medicines[i].quantity << endl;
+                    cout << "Price: " << medicines[i].price << endl;
+
+                    cout << "Expiry Date: "
+                         << medicines[i].expiryMonth << "/"
+                         << medicines[i].expiryYear << endl;
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Medicine not found!\n";
+            }
+        }
+
+        //to update medicine
+        else if (choice == 4) {
+
+            cout << "Enter medicine ID to update: ";
+            cin >> id;
+
+            found = false;
+
+            for (int i = 0; i < count; i++) {
+
+                if (medicines[i].id == id) {
+
+                    cout << "Enter new medicine name: ";
+                    cin >> medicines[i].name;
+
+                    cout << "Enter new category: ";
+                    cin >> medicines[i].category;
+
+                    cout << "Enter new quantity: ";
+                    cin >> medicines[i].quantity;
+
+                    cout << "Enter new price: ";
+                    cin >> medicines[i].price;
+
+                    cout << "Enter new expiry year: ";
+                    cin >> medicines[i].expiryYear;
+
+                    cout << "Enter new expiry month: ";
+                    cin >> medicines[i].expiryMonth;
+
+                    cout << "Medicine updated successfully!\n";
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Medicine not found!\n";
+            }
+        }
+
+       //to delete from the store
+        else if (choice == 5) {
+
+            cout << "Enter medicine ID to delete: ";
+            cin >> id;
+
+            found = false;
+
+            for (int i = 0; i < count; i++) {
+
+                if (medicines[i].id == id) {
+
+                    for (int j = i; j < count - 1; j++) {
+                        medicines[j] = medicines[j + 1];
+                    }
+
+                    count--;
+
+                    cout << "Medicine deleted successfully!\n";
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Medicine not found!\n";
+            }
+        }
+
+        //to sell medicine
+        else if (choice == 6) {
+
+            int quantityToSell;
+
+            cout << "Enter medicine ID: ";
+            cin >> id;
+
+            found = false;
+
+            for (int i = 0; i < count; i++) {
+
+                if (medicines[i].id == id) {
+
+                    found = true;
+
+                    cout << "Medicine: " << medicines[i].name << endl;
+                    cout << "Available quantity: "
+                         << medicines[i].quantity << endl;
+
+                    cout << "Enter quantity to sell: ";
+                    cin >> quantityToSell;
+
+                    if (quantityToSell <= 0) {
+                        cout << "Invalid quantity!\n";
+                    }
+                    else if (quantityToSell > medicines[i].quantity) {
+                        cout << "Not enough stock!\n";
+                    }
+                    else {
+
+                        medicines[i].quantity =
+                            medicines[i].quantity - quantityToSell;
+
+                        cout << "Sale successful!\n";
+                        cout << "Remaining quantity: "
+                             << medicines[i].quantity << endl;
+
+                        cout << "Total price: "
+                             << quantityToSell * medicines[i].price << endl;
+                    }
+
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Medicine not found!\n";
+            }
+        }
+
+       //Restoke(add medicine to remaining medicine)
+        else if (choice == 7) {
+
+            int newQuantity;
+
+            cout << "Enter medicine ID: ";
+            cin >> id;
+
+            found = false;
+
+            for (int i = 0; i < count; i++) {
+
+                if (medicines[i].id == id) {
+
+                    found = true;
+
+                    cout << "Current quantity: "
+                         << medicines[i].quantity << endl;
+
+                    cout << "Enter quantity to add: ";
+                    cin >> newQuantity;
+
+                    if (newQuantity <= 0) {
+                        cout << "Invalid quantity!\n";
+                    }
+                    else {
+
+                        medicines[i].quantity =
+                            medicines[i].quantity + newQuantity;
+
+                        cout << "Restocking successful!\n";
+                        cout << "New quantity: "
+                             << medicines[i].quantity << endl;
+                    }
+
+                    break;
+                }
+            }
+
+            if (!found) {
+                cout << "Medicine not found!\n";
+            }
+        }
+
+    //to show lowstoke(medicine that go down)
+        else if (choice == 8) {
+
+            found = false;
+             int limit;
+             cout<<"enter limit of the medicine"<<endl;
+             cin>>limit;
+            for (int i = 0; i < count; i++) {
+
+                if (medicines[i].quantity <= limit) {
+
+                    cout << "\nID: " << medicines[i].id << endl;
+                    cout << "Name: " << medicines[i].name << endl;
+                    cout << "Quantity: " << medicines[i].quantity << endl;
+                    cout<<medicines[i].name<<" need more medicine"<<endl;
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                cout << "No low-stock medicines!\n";
+            }
+        }
+
+        //total value
+        else if (choice == 9) {
+
+            float totalValue = 0;
+
+            for (int i = 0; i < count; i++) {
+
+                totalValue = totalValue +
+                    (medicines[i].quantity * medicines[i].price);
+            }
+
+            cout << "Total inventory value: "
+                 << totalValue << endl;
+        }
+
+       //to show medicine weather it is expired or not
+        else if (choice == 10) {
+
+            int currentYear;
+            int currentMonth;
+
+            cout << "Enter current year: ";
+            cin >> currentYear;
+
+            cout << "Enter current month (1-12): ";
+            cin >> currentMonth;
+
+            found = false;
+
+            for (int i = 0; i < count; i++) {
+
+                if (medicines[i].expiryYear < currentYear ||
+                    (medicines[i].expiryYear == currentYear &&
+                     medicines[i].expiryMonth < currentMonth)) {
+
+                    cout << "\nExpired Medicine!\n";
+                    cout << "ID: " << medicines[i].id << endl;
+                    cout << "Name: " << medicines[i].name << endl;
+
+                    cout << "Expiry Date: "
+                         << medicines[i].expiryMonth << "/"
+                         << medicines[i].expiryYear << endl;
+
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                cout << "No expired medicines found!\n";
+            }
+        }
+
+    //exit
+        else if (choice == 11) {
+
+            cout << "Thank you for using Pharmacy Management System!\n";
+        }
+
+        else {
+
+            cout << "Invalid choice! Please try again.\n";
+        }
+
+    } while (choice != 11);
+
+    return 0;
+}
